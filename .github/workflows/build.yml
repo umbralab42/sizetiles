@@ -35,4 +35,4 @@ jobs:
         run: |
           sha256sum SizeTiles*.exe | tee SHA256SUMS.txt
           { echo '```'; cat SHA256SUMS.txt; echo '```'; } > notes.md
-          gh release create "$GITHUB_REF_NAME" SizeTiles*.exe SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "SizeTiles $GITHUB_REF_NAME" --notes-file notes.md
+          gh release create "$GITHUB_REF_NAME" --prerelease SizeTiles*.exe SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "SizeTiles $GITHUB_REF_NAME" --notes-file notes.md
