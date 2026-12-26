@@ -4,6 +4,8 @@
 
 Shows what is taking up space on a Windows drive. One small native exe (under 300 KB), no installer, no dependencies.
 
+**[Website](https://umbralab42.github.io/sizetiles/)** | **[Download](https://github.com/umbralab42/sizetiles/releases)**
+
 ![Main window](docs/img/screenshot.png)
 
 ## Features
@@ -30,7 +32,7 @@ Any version of Windows 10 or 11. Tested on Windows 11; please open an issue if s
 | `SizeTiles-x86.exe` | 32-bit Windows 10 and Windows on ARM. May run out of memory on drives with millions of files |
 
 ## Languages
-Follows the Windows display language: English, Ukrainian, German, French, Spanish, Italian, Portuguese, Polish, Russian, Turkish, Japanese, Chinese. Anything else falls back to English. To pick one: `SizeTiles.exe --lang=de`. Translations are in [src/lang.h](src/lang.h); corrections are welcome.
+Follows the Windows display language: English, Ukrainian, German, French, Spanish, Italian, Portuguese, Polish, Turkish, Japanese, Chinese. Anything else falls back to English. To pick one: `SizeTiles.exe --lang=de`. Translations are in [src/lang.h](src/lang.h); corrections are welcome.
 
 ## Controls
 | Action | How |

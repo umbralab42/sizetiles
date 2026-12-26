@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SizeTiles: 什么占用了空间？</title>
+<meta name="description" content="适用于 Windows 10 和 11 的免费磁盘空间分析工具。文件越大，方块越大。不到 300 KB，无需安装。">
+<link rel="canonical" href="https://umbralab42.github.io/sizetiles/zh/">
+<link rel="alternate" hreflang="en" href="https://umbralab42.github.io/sizetiles/">
+<link rel="alternate" hreflang="uk" href="https://umbralab42.github.io/sizetiles/uk/">
+<link rel="alternate" hreflang="de" href="https://umbralab42.github.io/sizetiles/de/">
+<link rel="alternate" hreflang="es" href="https://umbralab42.github.io/sizetiles/es/">
+<link rel="alternate" hreflang="fr" href="https://umbralab42.github.io/sizetiles/fr/">
+<link rel="alternate" hreflang="it" href="https://umbralab42.github.io/sizetiles/it/">
+<link rel="alternate" hreflang="pl" href="https://umbralab42.github.io/sizetiles/pl/">
+<link rel="alternate" hreflang="pt-BR" href="https://umbralab42.github.io/sizetiles/pt/">
+<link rel="alternate" hreflang="tr" href="https://umbralab42.github.io/sizetiles/tr/">
+<link rel="alternate" hreflang="ja" href="https://umbralab42.github.io/sizetiles/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://umbralab42.github.io/sizetiles/zh/">
+<link rel="alternate" hreflang="x-default" href="https://umbralab42.github.io/sizetiles/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SizeTiles: 什么占用了空间？">
+<meta property="og:description" content="适用于 Windows 10 和 11 的免费磁盘空间分析工具。文件越大，方块越大。不到 300 KB，无需安装。">
+<meta property="og:url" content="https://umbralab42.github.io/sizetiles/zh/">
+<meta property="og:image" content="https://umbralab42.github.io/sizetiles/img/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../style.css">
+<script>
+// The first visit opens in the browser's language; a language picked by hand is remembered.
+(function () {
+  var all = "en uk de es fr it pl pt tr ja zh".split(" "), saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if ("zh" !== "en" || saved === "en") return;
+  var want = saved ? [saved] : (navigator.languages || [navigator.language || "en"]).map(function (l) { return l.slice(0, 2).toLowerCase(); });
+  for (var i = 0; i < want.length; i++) if (all.indexOf(want[i]) >= 0) {
+    if (want[i] !== "en") location.replace(want[i] + "/" + location.hash);
+    return;
+  }
+})();
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="../favicon.ico" alt="" width="28" height="28">SizeTiles</a>
+  <a href="https://github.com/umbralab42/sizetiles">GitHub</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pl">Polski</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ja">日本語</option><option value="zh" selected>简体中文</option></select>
+</header>
+<main>
+  <section class="map">
+    <div class="tile hero"><h1>什么占用了空间？</h1><p>SizeTiles 把磁盘画成一张地图。文件越大，方块就越大。</p></div>
+    <a class="tile x64" href="https://github.com/umbralab42/sizetiles/releases/download/v1.0.0/SizeTiles.exe"><span class="file">SizeTiles.exe<br>284 KB</span><strong>下载 Windows 10 和 11 版</strong></a>
+    <a class="tile x86" href="https://github.com/umbralab42/sizetiles/releases/download/v1.0.0/SizeTiles-x86.exe"><span class="file">SizeTiles-x86.exe<br>246 KB</span><strong>适用于 32 位 Windows 10 和 ARM</strong></a>
+    <p class="tile free">免费开源，无需安装。</p>
+  </section>
+
+  <section class="views">
+    <div role="tablist" aria-label="SizeTiles"><button type="button" role="tab" id="t-map" aria-controls="shot" aria-selected="true" tabindex="0" data-view="map" data-note="一张图看清整个磁盘。指向方块即可查看名称、大小和所在文件夹。">地图</button><button type="button" role="tab" id="t-zoom" aria-controls="shot" aria-selected="false" tabindex="-1" data-view="zoom" data-note="双击文件夹，它就会铺满地图。按 Backspace 返回。">放大</button><button type="button" role="tab" id="t-search" aria-controls="shot" aria-selected="false" tabindex="-1" data-view="search" data-note="输入名称的一部分：匹配的文件在地图上保持明亮，并按大小列出。">搜索</button><button type="button" role="tab" id="t-light" aria-controls="shot" aria-selected="false" tabindex="-1" data-view="light" data-note="主题和语言跟随 Windows 设置。">浅色主题</button></div>
+    <div id="shot" role="tabpanel" aria-labelledby="t-map">
+      <img src="../img/app/zh-map.webp" width="1584" height="992" alt="一张图看清整个磁盘。指向方块即可查看名称、大小和所在文件夹。">
+      <p>一张图看清整个磁盘。指向方块即可查看名称、大小和所在文件夹。</p>
+    </div>
+  </section>
+
+  <section class="text">
+    <h2>颜色代表文件类型</h2>
+    <div><p>视频、照片和压缩包一目了然。点击地图下方的类型，即可只突出显示这类文件。</p><ul class="kinds"><li style="--c:#8B7CF6">视频</li><li style="--c:#A9B84C">数据</li><li style="--c:#EC6A9C">图片</li><li style="--c:#E8A33D">压缩包</li><li style="--c:#E8735A">程序</li><li style="--c:#35B6C9">音频</li><li style="--c:#5B9DF0">文档</li><li style="--c:#4CC38A">代码</li></ul></div>
+    <h2>大容量磁盘也很快</h2>
+    <div><p>在 NTFS 磁盘上，以管理员身份运行的 SizeTiles 会直接读取文件表，而不是逐个打开文件夹。没有管理员权限也能使用，只是较慢，并会跳过无法访问的文件夹。</p></div>
+    <h2>保护隐私，谨慎操作</h2>
+    <div><p>程序从不连接互联网，不收集任何信息，也不留下任何设置。</p><p>只会删除到回收站，并且总是先询问。Windows 文件夹受到保护。</p></div>
+    <h2>下载之前</h2>
+    <div><p>文件尚未进行数字签名，因此 Windows 可能会提示未知发布者。您可以将下载的文件与发布页面上的校验和进行比对： <a href="https://github.com/umbralab42/sizetiles/releases/tag/v1.0.0">SHA-256</a></p><p>这是早期版本，已在 Windows 11 上测试，但尚未在 Windows 10 或 ARM 上测试。 <a href="https://github.com/umbralab42/sizetiles/issues">报告问题</a></p></div>
+  </section>
+</main>
+<footer>
+  <p><a href="https://github.com/umbralab42/sizetiles">源代码在 GitHub 上，采用 MIT 许可证</a></p>
+  <p>图片是程序的真实窗口，其中的文件是虚构的。</p>
+</footer>
+<script>
+(function () {
+  var pick = document.getElementById("lang");
+  pick.addEventListener("change", function () {
+    try { localStorage.setItem("lang", pick.value); } catch (e) {}
+    location.href = "../" + (pick.value === "en" ? "./" : pick.value + "/");
+  });
+  var tabs = [].slice.call(document.querySelectorAll("[role=tab]")), box = document.getElementById("shot");
+  var img = box.querySelector("img"), note = box.querySelector("p");
+  function show(tab) {
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab); t.tabIndex = t === tab ? 0 : -1; });
+    img.src = "../img/app/zh-" + tab.dataset.view + ".webp";
+    img.alt = note.textContent = tab.dataset.note;
+    box.setAttribute("aria-labelledby", tab.id);
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t); });
+    t.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

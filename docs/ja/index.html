@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SizeTiles: 何が容量を使っていますか？</title>
+<meta name="description" content="Windows 10 と 11 用の無料ディスク容量アナライザー。ファイルが大きいほどタイルも大きく表示されます。300 KB 未満、インストール不要。">
+<link rel="canonical" href="https://umbralab42.github.io/sizetiles/ja/">
+<link rel="alternate" hreflang="en" href="https://umbralab42.github.io/sizetiles/">
+<link rel="alternate" hreflang="uk" href="https://umbralab42.github.io/sizetiles/uk/">
+<link rel="alternate" hreflang="de" href="https://umbralab42.github.io/sizetiles/de/">
+<link rel="alternate" hreflang="es" href="https://umbralab42.github.io/sizetiles/es/">
+<link rel="alternate" hreflang="fr" href="https://umbralab42.github.io/sizetiles/fr/">
+<link rel="alternate" hreflang="it" href="https://umbralab42.github.io/sizetiles/it/">
+<link rel="alternate" hreflang="pl" href="https://umbralab42.github.io/sizetiles/pl/">
+<link rel="alternate" hreflang="pt-BR" href="https://umbralab42.github.io/sizetiles/pt/">
+<link rel="alternate" hreflang="tr" href="https://umbralab42.github.io/sizetiles/tr/">
+<link rel="alternate" hreflang="ja" href="https://umbralab42.github.io/sizetiles/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://umbralab42.github.io/sizetiles/zh/">
+<link rel="alternate" hreflang="x-default" href="https://umbralab42.github.io/sizetiles/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SizeTiles: 何が容量を使っていますか？">
+<meta property="og:description" content="Windows 10 と 11 用の無料ディスク容量アナライザー。ファイルが大きいほどタイルも大きく表示されます。300 KB 未満、インストール不要。">
+<meta property="og:url" content="https://umbralab42.github.io/sizetiles/ja/">
+<meta property="og:image" content="https://umbralab42.github.io/sizetiles/img/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../style.css">
+<script>
+// The first visit opens in the browser's language; a language picked by hand is remembered.
+(function () {
+  var all = "en uk de es fr it pl pt tr ja zh".split(" "), saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if ("ja" !== "en" || saved === "en") return;
+  var want = saved ? [saved] : (navigator.languages || [navigator.language || "en"]).map(function (l) { return l.slice(0, 2).toLowerCase(); });
+  for (var i = 0; i < want.length; i++) if (all.indexOf(want[i]) >= 0) {
+    if (want[i] !== "en") location.replace(want[i] + "/" + location.hash);
+    return;
+  }
+})();
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="../favicon.ico" alt="" width="28" height="28">SizeTiles</a>
+  <a href="https://github.com/umbralab42/sizetiles">GitHub</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pl">Polski</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ja" selected>日本語</option><option value="zh">简体中文</option></select>
+</header>
+<main>
+  <section class="map">
+    <div class="tile hero"><h1>何が容量を使っていますか？</h1><p>SizeTiles はドライブを地図のように描きます。ファイルが大きいほど、タイルも大きくなります。</p></div>
+    <a class="tile x64" href="https://github.com/umbralab42/sizetiles/releases/download/v1.0.0/SizeTiles.exe"><span class="file">SizeTiles.exe<br>284 KB</span><strong>Windows 10 / 11 用をダウンロード</strong></a>
+    <a class="tile x86" href="https://github.com/umbralab42/sizetiles/releases/download/v1.0.0/SizeTiles-x86.exe"><span class="file">SizeTiles-x86.exe<br>246 KB</span><strong>32 ビット版 Windows 10 と ARM 用</strong></a>
+    <p class="tile free">無料のオープンソース。インストール不要。</p>
+  </section>
+
+  <section class="views">
+    <div role="tablist" aria-label="SizeTiles"><button type="button" role="tab" id="t-map" aria-controls="shot" aria-selected="true" tabindex="0" data-view="map" data-note="ドライブ全体を 1 枚の図で表示。タイルにマウスを合わせると、名前、サイズ、フォルダーがわかります。">マップ</button><button type="button" role="tab" id="t-zoom" aria-controls="shot" aria-selected="false" tabindex="-1" data-view="zoom" data-note="フォルダーをダブルクリックするとマップいっぱいに広がります。Backspace で戻ります。">拡大</button><button type="button" role="tab" id="t-search" aria-controls="shot" aria-selected="false" tabindex="-1" data-view="search" data-note="名前の一部を入力すると、見つかったファイルだけがマップで明るく残り、サイズ順に一覧表示されます。">検索</button><button type="button" role="tab" id="t-light" aria-controls="shot" aria-selected="false" tabindex="-1" data-view="light" data-note="テーマと言語は Windows の設定に従います。">ライトテーマ</button></div>
+    <div id="shot" role="tabpanel" aria-labelledby="t-map">
+      <img src="../img/app/ja-map.webp" width="1584" height="992" alt="ドライブ全体を 1 枚の図で表示。タイルにマウスを合わせると、名前、サイズ、フォルダーがわかります。">
+      <p>ドライブ全体を 1 枚の図で表示。タイルにマウスを合わせると、名前、サイズ、フォルダーがわかります。</p>
+    </div>
+  </section>
+
+  <section class="text">
+    <h2>色はファイルの種類</h2>
+    <div><p>動画、写真、アーカイブがひと目でわかります。マップの下の種類をクリックすると、そのファイルだけが強調されます。</p><ul class="kinds"><li style="--c:#8B7CF6">動画</li><li style="--c:#A9B84C">データ</li><li style="--c:#EC6A9C">画像</li><li style="--c:#E8A33D">アーカイブ</li><li style="--c:#E8735A">プログラム</li><li style="--c:#35B6C9">音声</li><li style="--c:#5B9DF0">文書</li><li style="--c:#4CC38A">コード</li></ul></div>
+    <h2>大きなドライブでも高速</h2>
+    <div><p>NTFS ドライブでは、管理者として実行するとフォルダーを 1 つずつ開かずにファイル テーブルを直接読み取ります。管理者権限がなくても動作しますが、速度は落ち、アクセスできないフォルダーは飛ばされます。</p></div>
+    <h2>プライバシーと安全</h2>
+    <div><p>インターネットには一切接続せず、情報を収集せず、設定も残しません。</p><p>削除先はごみ箱だけで、必ず先に確認します。Windows フォルダーは保護されています。</p></div>
+    <h2>ダウンロードの前に</h2>
+    <div><p>ファイルにはまだデジタル署名がないため、Windows が不明な発行元として警告することがあります。ダウンロードしたファイルは、リリース ページのチェックサムと照合できます: <a href="https://github.com/umbralab42/sizetiles/releases/tag/v1.0.0">SHA-256</a></p><p>これは初期バージョンです。Windows 11 で動作を確認していますが、Windows 10 と ARM ではまだ確認していません。 <a href="https://github.com/umbralab42/sizetiles/issues">問題を報告</a></p></div>
+  </section>
+</main>
+<footer>
+  <p><a href="https://github.com/umbralab42/sizetiles">ソースコードは GitHub で公開、MIT ライセンス</a></p>
+  <p>画像は実際のプログラムの画面です。表示されているファイルは架空のものです。</p>
+</footer>
+<script>
+(function () {
+  var pick = document.getElementById("lang");
+  pick.addEventListener("change", function () {
+    try { localStorage.setItem("lang", pick.value); } catch (e) {}
+    location.href = "../" + (pick.value === "en" ? "./" : pick.value + "/");
+  });
+  var tabs = [].slice.call(document.querySelectorAll("[role=tab]")), box = document.getElementById("shot");
+  var img = box.querySelector("img"), note = box.querySelector("p");
+  function show(tab) {
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab); t.tabIndex = t === tab ? 0 : -1; });
+    img.src = "../img/app/ja-" + tab.dataset.view + ".webp";
+    img.alt = note.textContent = tab.dataset.note;
+    box.setAttribute("aria-labelledby", tab.id);
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t); });
+    t.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

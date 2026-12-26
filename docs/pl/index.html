@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SizeTiles: Co zajmuje miejsce?</title>
+<meta name="description" content="Darmowy analizator miejsca na dysku dla Windows 10 i 11. Pokazuje pliki jako kafelki: im większy plik, tym większy kafelek. Poniżej 300 KB, bez instalacji.">
+<link rel="canonical" href="https://umbralab42.github.io/sizetiles/pl/">
+<link rel="alternate" hreflang="en" href="https://umbralab42.github.io/sizetiles/">
+<link rel="alternate" hreflang="uk" href="https://umbralab42.github.io/sizetiles/uk/">
+<link rel="alternate" hreflang="de" href="https://umbralab42.github.io/sizetiles/de/">
+<link rel="alternate" hreflang="es" href="https://umbralab42.github.io/sizetiles/es/">
+<link rel="alternate" hreflang="fr" href="https://umbralab42.github.io/sizetiles/fr/">
+<link rel="alternate" hreflang="it" href="https://umbralab42.github.io/sizetiles/it/">
+<link rel="alternate" hreflang="pl" href="https://umbralab42.github.io/sizetiles/pl/">
+<link rel="alternate" hreflang="pt-BR" href="https://umbralab42.github.io/sizetiles/pt/">
+<link rel="alternate" hreflang="tr" href="https://umbralab42.github.io/sizetiles/tr/">
+<link rel="alternate" hreflang="ja" href="https://umbralab42.github.io/sizetiles/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://umbralab42.github.io/sizetiles/zh/">
+<link rel="alternate" hreflang="x-default" href="https://umbralab42.github.io/sizetiles/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SizeTiles: Co zajmuje miejsce?">
+<meta property="og:description" content="Darmowy analizator miejsca na dysku dla Windows 10 i 11. Pokazuje pliki jako kafelki: im większy plik, tym większy kafelek. Poniżej 300 KB, bez instalacji.">
+<meta property="og:url" content="https://umbralab42.github.io/sizetiles/pl/">
+<meta property="og:image" content="https://umbralab42.github.io/sizetiles/img/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../style.css">
+<script>
+// The first visit opens in the browser's language; a language picked by hand is remembered.
+(function () {
+  var all = "en uk de es fr it pl pt tr ja zh".split(" "), saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if ("pl" !== "en" || saved === "en") return;
+  var want = saved ? [saved] : (navigator.languages || [navigator.language || "en"]).map(function (l) { return l.slice(0, 2).toLowerCase(); });
+  for (var i = 0; i < want.length; i++) if (all.indexOf(want[i]) >= 0) {
+    if (want[i] !== "en") location.replace(want[i] + "/" + location.hash);
+    return;
+  }
+})();
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="../favicon.ico" alt="" width="28" height="28">SizeTiles</a>
+  <a href="https://github.com/umbralab42/sizetiles">GitHub</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pl" selected>Polski</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ja">日本語</option><option value="zh">简体中文</option></select>
+</header>
+<main>
+  <section class="map">
+    <div class="tile hero"><h1>Co zajmuje miejsce?</h1><p>SizeTiles rysuje dysk jako mapę. Im większy plik, tym większy jego kafelek.</p></div>
+    <a class="tile x64" href="https://github.com/umbralab42/sizetiles/releases/download/v1.0.0/SizeTiles.exe"><span class="file">SizeTiles.exe<br>284 KB</span><strong>Pobierz dla Windows 10 i 11</strong></a>
+    <a class="tile x86" href="https://github.com/umbralab42/sizetiles/releases/download/v1.0.0/SizeTiles-x86.exe"><span class="file">SizeTiles-x86.exe<br>246 KB</span><strong>Dla 32-bitowego Windows 10 i dla ARM</strong></a>
+    <p class="tile free">Darmowy i otwartoźródłowy. Bez instalacji.</p>
+  </section>
+
+  <section class="views">
+    <div role="tablist" aria-label="SizeTiles"><button type="button" role="tab" id="t-map" aria-controls="shot" aria-selected="true" tabindex="0" data-view="map" data-note="Cały dysk na jednym obrazie. Wskaż kafelek, aby zobaczyć nazwę, rozmiar i folder.">Mapa</button><button type="button" role="tab" id="t-zoom" aria-controls="shot" aria-selected="false" tabindex="-1" data-view="zoom" data-note="Kliknij folder dwukrotnie, a wypełni mapę. Backspace cofa.">Przybliżenie</button><button type="button" role="tab" id="t-search" aria-controls="shot" aria-selected="false" tabindex="-1" data-view="search" data-note="Wpisz część nazwy: pasujące pliki pozostaną jasne na mapie, a obok pojawi się ich lista według rozmiaru.">Wyszukiwanie</button><button type="button" role="tab" id="t-light" aria-controls="shot" aria-selected="false" tabindex="-1" data-view="light" data-note="Motyw i język są zgodne z ustawieniami Windows.">Jasny motyw</button></div>
+    <div id="shot" role="tabpanel" aria-labelledby="t-map">
+      <img src="../img/app/pl-map.webp" width="1584" height="992" alt="Cały dysk na jednym obrazie. Wskaż kafelek, aby zobaczyć nazwę, rozmiar i folder.">
+      <p>Cały dysk na jednym obrazie. Wskaż kafelek, aby zobaczyć nazwę, rozmiar i folder.</p>
+    </div>
+  </section>
+
+  <section class="text">
+    <h2>Kolor oznacza typ pliku</h2>
+    <div><p>Filmy, zdjęcia i archiwa widać od razu. Kliknij typ pod mapą, aby wyróżnić tylko takie pliki.</p><ul class="kinds"><li style="--c:#8B7CF6">Wideo</li><li style="--c:#A9B84C">Dane</li><li style="--c:#EC6A9C">Obrazy</li><li style="--c:#E8A33D">Archiwa</li><li style="--c:#E8735A">Programy</li><li style="--c:#35B6C9">Dźwięk</li><li style="--c:#5B9DF0">Dokumenty</li><li style="--c:#4CC38A">Kod</li></ul></div>
+    <h2>Szybki na dużych dyskach</h2>
+    <div><p>Na dyskach NTFS program uruchomiony jako administrator czyta tabelę plików bezpośrednio, zamiast otwierać każdy folder. Bez tych uprawnień też działa, tylko wolniej, i pomija foldery, do których nie masz dostępu.</p></div>
+    <h2>Prywatny i ostrożny</h2>
+    <div><p>Program nigdy nie łączy się z internetem, niczego nie zbiera i nie zostawia ustawień.</p><p>Usuwa tylko do Kosza i zawsze najpierw pyta. Folder Windows jest chroniony.</p></div>
+    <h2>Zanim pobierzesz</h2>
+    <div><p>Pliki nie mają jeszcze podpisu cyfrowego, więc Windows może ostrzec o nieznanym wydawcy. Pobrany plik można porównać z sumą kontrolną na stronie wydania: <a href="https://github.com/umbralab42/sizetiles/releases/tag/v1.0.0">SHA-256</a></p><p>To wczesna wersja. Sprawdzono ją w Windows 11, ale jeszcze nie w Windows 10 ani na ARM. <a href="https://github.com/umbralab42/sizetiles/issues">Zgłoś problem</a></p></div>
+  </section>
+</main>
+<footer>
+  <p><a href="https://github.com/umbralab42/sizetiles">Kod źródłowy na GitHubie, licencja MIT</a></p>
+  <p>Na zrzutach są prawdziwe okna programu, a pliki w nich są zmyślone.</p>
+</footer>
+<script>
+(function () {
+  var pick = document.getElementById("lang");
+  pick.addEventListener("change", function () {
+    try { localStorage.setItem("lang", pick.value); } catch (e) {}
+    location.href = "../" + (pick.value === "en" ? "./" : pick.value + "/");
+  });
+  var tabs = [].slice.call(document.querySelectorAll("[role=tab]")), box = document.getElementById("shot");
+  var img = box.querySelector("img"), note = box.querySelector("p");
+  function show(tab) {
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab); t.tabIndex = t === tab ? 0 : -1; });
+    img.src = "../img/app/pl-" + tab.dataset.view + ".webp";
+    img.alt = note.textContent = tab.dataset.note;
+    box.setAttribute("aria-labelledby", tab.id);
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t); });
+    t.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

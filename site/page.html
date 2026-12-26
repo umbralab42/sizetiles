@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SizeTiles: {{title}}</title>
+<meta name="description" content="{{meta}}">
+<link rel="canonical" href="{{url}}">
+{{alternates}}
+<link rel="alternate" hreflang="x-default" href="{{root}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SizeTiles: {{title}}">
+<meta property="og:description" content="{{meta}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{root}}img/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{base}}favicon.ico">
+<link rel="stylesheet" href="{{base}}style.css">
+<script>
+// The first visit opens in the browser's language; a language picked by hand is remembered.
+(function () {
+  var all = "en uk de es fr it pl pt tr ja zh".split(" "), saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if ("{{code}}" !== "en" || saved === "en") return;
+  var want = saved ? [saved] : (navigator.languages || [navigator.language || "en"]).map(function (l) { return l.slice(0, 2).toLowerCase(); });
+  for (var i = 0; i < want.length; i++) if (all.indexOf(want[i]) >= 0) {
+    if (want[i] !== "en") location.replace(want[i] + "/" + location.hash);
+    return;
+  }
+})();
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="{{base}}favicon.ico" alt="" width="28" height="28">SizeTiles</a>
+  <a href="{{repo}}">GitHub</a>
+  <select id="lang" aria-label="Language">{{langs}}</select>
+</header>
+<main>
+  <section class="map">
+    <div class="tile hero"><h1>{{title}}</h1><p>{{lead}}</p></div>
+    <a class="tile x64" href="{{get}}SizeTiles.exe"><span class="file">SizeTiles.exe<br>{{kb64}} KB</span><strong>{{dl64}}</strong></a>
+    <a class="tile x86" href="{{get}}SizeTiles-x86.exe"><span class="file">SizeTiles-x86.exe<br>{{kb86}} KB</span><strong>{{dl32}}</strong></a>
+    <p class="tile free">{{free}}</p>
+  </section>
+
+  <section class="views">
+    <div role="tablist" aria-label="SizeTiles">{{tabs}}</div>
+    <div id="shot" role="tabpanel" aria-labelledby="t-map">
+      <img src="{{base}}img/app/{{code}}-map.webp" width="1584" height="992" alt="{{n_map}}">
+      <p>{{n_map}}</p>
+    </div>
+  </section>
+
+  <section class="text">
+    <h2>{{h_color}}</h2>
+    <div><p>{{p_color}}</p><ul class="kinds">{{kinds}}</ul></div>
+    <h2>{{h_fast}}</h2>
+    <div><p>{{p_fast}}</p></div>
+    <h2>{{h_safe}}</h2>
+    <div><p>{{p_net}}</p><p>{{p_bin}}</p></div>
+    <h2>{{h_before}}</h2>
+    <div><p>{{p_sign}} <a href="{{release}}">SHA-256</a></p><p>{{p_win10}} <a href="{{repo}}/issues">{{report}}</a></p></div>
+  </section>
+</main>
+<footer>
+  <p><a href="{{repo}}">{{source}}</a></p>
+  <p>{{made_up}}</p>
+</footer>
+<script>
+(function () {
+  var pick = document.getElementById("lang");
+  pick.addEventListener("change", function () {
+    try { localStorage.setItem("lang", pick.value); } catch (e) {}
+    location.href = "{{base}}" + (pick.value === "en" ? "./" : pick.value + "/");
+  });
+  var tabs = [].slice.call(document.querySelectorAll("[role=tab]")), box = document.getElementById("shot");
+  var img = box.querySelector("img"), note = box.querySelector("p");
+  function show(tab) {
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab); t.tabIndex = t === tab ? 0 : -1; });
+    img.src = "{{base}}img/app/{{code}}-" + tab.dataset.view + ".webp";
+    img.alt = note.textContent = tab.dataset.note;
+    box.setAttribute("aria-labelledby", tab.id);
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t); });
+    t.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

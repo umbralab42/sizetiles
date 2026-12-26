@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SizeTiles: Was belegt den Speicherplatz?</title>
+<meta name="description" content="Kostenloser Speicherplatz-Analysator für Windows 10 und 11. Zeigt Dateien als Kacheln: je größer die Datei, desto größer die Kachel. Unter 300 KB, ohne Installation.">
+<link rel="canonical" href="https://umbralab42.github.io/sizetiles/de/">
+<link rel="alternate" hreflang="en" href="https://umbralab42.github.io/sizetiles/">
+<link rel="alternate" hreflang="uk" href="https://umbralab42.github.io/sizetiles/uk/">
+<link rel="alternate" hreflang="de" href="https://umbralab42.github.io/sizetiles/de/">
+<link rel="alternate" hreflang="es" href="https://umbralab42.github.io/sizetiles/es/">
+<link rel="alternate" hreflang="fr" href="https://umbralab42.github.io/sizetiles/fr/">
+<link rel="alternate" hreflang="it" href="https://umbralab42.github.io/sizetiles/it/">
+<link rel="alternate" hreflang="pl" href="https://umbralab42.github.io/sizetiles/pl/">
+<link rel="alternate" hreflang="pt-BR" href="https://umbralab42.github.io/sizetiles/pt/">
+<link rel="alternate" hreflang="tr" href="https://umbralab42.github.io/sizetiles/tr/">
+<link rel="alternate" hreflang="ja" href="https://umbralab42.github.io/sizetiles/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://umbralab42.github.io/sizetiles/zh/">
+<link rel="alternate" hreflang="x-default" href="https://umbralab42.github.io/sizetiles/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SizeTiles: Was belegt den Speicherplatz?">
+<meta property="og:description" content="Kostenloser Speicherplatz-Analysator für Windows 10 und 11. Zeigt Dateien als Kacheln: je größer die Datei, desto größer die Kachel. Unter 300 KB, ohne Installation.">
+<meta property="og:url" content="https://umbralab42.github.io/sizetiles/de/">
+<meta property="og:image" content="https://umbralab42.github.io/sizetiles/img/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../style.css">
+<script>
+// The first visit opens in the browser's language; a language picked by hand is remembered.
+(function () {
+  var all = "en uk de es fr it pl pt tr ja zh".split(" "), saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if ("de" !== "en" || saved === "en") return;
+  var want = saved ? [saved] : (navigator.languages || [navigator.language || "en"]).map(function (l) { return l.slice(0, 2).toLowerCase(); });
+  for (var i = 0; i < want.length; i++) if (all.indexOf(want[i]) >= 0) {
+    if (want[i] !== "en") location.replace(want[i] + "/" + location.hash);
+    return;
+  }
+})();
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="../favicon.ico" alt="" width="28" height="28">SizeTiles</a>
+  <a href="https://github.com/umbralab42/sizetiles">GitHub</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="uk">Українська</option><option value="de" selected>Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pl">Polski</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ja">日本語</option><option value="zh">简体中文</option></select>
+</header>
+<main>
+  <section class="map">
+    <div class="tile hero"><h1>Was belegt den Speicherplatz?</h1><p>SizeTiles zeichnet dein Laufwerk als Karte. Je größer die Datei, desto größer ihre Kachel.</p></div>
+    <a class="tile x64" href="https://github.com/umbralab42/sizetiles/releases/download/v1.0.0/SizeTiles.exe"><span class="file">SizeTiles.exe<br>284 KB</span><strong>Für Windows 10 und 11 herunterladen</strong></a>
+    <a class="tile x86" href="https://github.com/umbralab42/sizetiles/releases/download/v1.0.0/SizeTiles-x86.exe"><span class="file">SizeTiles-x86.exe<br>246 KB</span><strong>Für 32-Bit-Windows 10 und für ARM</strong></a>
+    <p class="tile free">Kostenlos und quelloffen. Ohne Installation.</p>
+  </section>
+
+  <section class="views">
+    <div role="tablist" aria-label="SizeTiles"><button type="button" role="tab" id="t-map" aria-controls="shot" aria-selected="true" tabindex="0" data-view="map" data-note="Das ganze Laufwerk in einem Bild. Zeige auf eine Kachel, um Name, Größe und Ordner zu sehen.">Karte</button><button type="button" role="tab" id="t-zoom" aria-controls="shot" aria-selected="false" tabindex="-1" data-view="zoom" data-note="Doppelklicke auf einen Ordner, und er füllt die Karte. Mit der Rücktaste geht es zurück.">Zoom</button><button type="button" role="tab" id="t-search" aria-controls="shot" aria-selected="false" tabindex="-1" data-view="search" data-note="Gib einen Teil des Namens ein: Treffer bleiben auf der Karte hell und werden nach Größe aufgelistet.">Suche</button><button type="button" role="tab" id="t-light" aria-controls="shot" aria-selected="false" tabindex="-1" data-view="light" data-note="Design und Sprache richten sich nach deinen Windows-Einstellungen.">Helles Design</button></div>
+    <div id="shot" role="tabpanel" aria-labelledby="t-map">
+      <img src="../img/app/de-map.webp" width="1584" height="992" alt="Das ganze Laufwerk in einem Bild. Zeige auf eine Kachel, um Name, Größe und Ordner zu sehen.">
+      <p>Das ganze Laufwerk in einem Bild. Zeige auf eine Kachel, um Name, Größe und Ordner zu sehen.</p>
+    </div>
+  </section>
+
+  <section class="text">
+    <h2>Die Farbe zeigt den Dateityp</h2>
+    <div><p>Videos, Fotos und Archive fallen sofort auf. Klicke unter der Karte auf einen Typ, um nur diese Dateien hervorzuheben.</p><ul class="kinds"><li style="--c:#8B7CF6">Videos</li><li style="--c:#A9B84C">Daten</li><li style="--c:#EC6A9C">Bilder</li><li style="--c:#E8A33D">Archive</li><li style="--c:#E8735A">Programme</li><li style="--c:#35B6C9">Audio</li><li style="--c:#5B9DF0">Dokumente</li><li style="--c:#4CC38A">Code</li></ul></div>
+    <h2>Schnell bei großen Laufwerken</h2>
+    <div><p>Auf NTFS-Laufwerken liest SizeTiles als Administrator die Dateitabelle direkt, statt jeden Ordner zu öffnen. Ohne diese Rechte funktioniert es auch, nur langsamer, und Ordner ohne Zugriff werden übersprungen.</p></div>
+    <h2>Privat und vorsichtig</h2>
+    <div><p>Das Programm verbindet sich nie mit dem Internet, sammelt nichts und hinterlässt keine Einstellungen.</p><p>Es löscht nur in den Papierkorb und fragt immer vorher. Der Windows-Ordner ist geschützt.</p></div>
+    <h2>Vor dem Herunterladen</h2>
+    <div><p>Die Dateien sind noch nicht digital signiert, daher kann Windows vor einem unbekannten Herausgeber warnen. Du kannst den Download mit der Prüfsumme auf der Release-Seite vergleichen: <a href="https://github.com/umbralab42/sizetiles/releases/tag/v1.0.0">SHA-256</a></p><p>Dies ist eine frühe Version. Sie wurde unter Windows 11 getestet, aber noch nicht unter Windows 10 oder ARM. <a href="https://github.com/umbralab42/sizetiles/issues">Problem melden</a></p></div>
+  </section>
+</main>
+<footer>
+  <p><a href="https://github.com/umbralab42/sizetiles">Quellcode auf GitHub, MIT-Lizenz</a></p>
+  <p>Die Bilder zeigen echte Programmfenster; die Dateien darin sind erfunden.</p>
+</footer>
+<script>
+(function () {
+  var pick = document.getElementById("lang");
+  pick.addEventListener("change", function () {
+    try { localStorage.setItem("lang", pick.value); } catch (e) {}
+    location.href = "../" + (pick.value === "en" ? "./" : pick.value + "/");
+  });
+  var tabs = [].slice.call(document.querySelectorAll("[role=tab]")), box = document.getElementById("shot");
+  var img = box.querySelector("img"), note = box.querySelector("p");
+  function show(tab) {
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab); t.tabIndex = t === tab ? 0 : -1; });
+    img.src = "../img/app/de-" + tab.dataset.view + ".webp";
+    img.alt = note.textContent = tab.dataset.note;
+    box.setAttribute("aria-labelledby", tab.id);
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t); });
+    t.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
