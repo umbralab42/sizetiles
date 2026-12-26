@@ -34,5 +34,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum SizeTiles*.exe | tee SHA256SUMS.txt
-          { echo '```'; cat SHA256SUMS.txt; echo '```'; } > notes.md
+          { echo '```'; cat SHA256SUMS.txt; echo '```'; echo "[Code signing policy](https://github.com/$GITHUB_REPOSITORY/blob/main/CODE_SIGNING.md)"; } > notes.md
           gh release create "$GITHUB_REF_NAME" --prerelease SizeTiles*.exe SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "SizeTiles $GITHUB_REF_NAME" --notes-file notes.md

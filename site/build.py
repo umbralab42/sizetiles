@@ -4,7 +4,7 @@ import html, json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 URL = "https://umbralab42.github.io/sizetiles/"
 REPO = "https://github.com/umbralab42/sizetiles"
-VERSION = "v1.0.0"
+VERSION = "v1.0.1"
 KB64, KB86 = "284", "246"  # sizes of the released files
 GET = f"{REPO}/releases/download/{VERSION}/"
 NAMES = dict(en="English", uk="Українська", de="Deutsch", es="Español", fr="Français", it="Italiano",

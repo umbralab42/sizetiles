@@ -52,5 +52,8 @@ Windows 10 або 11, будь-яка версія. Перевірено на Wi
 | Сканувати знову | F5 |
 | У Кошик | Del |
 
+## Підпис файлів (Code signing policy)
+Випуски ще не підписані. Ролі, походження збірок і приватність: [CODE_SIGNING.md](CODE_SIGNING.md).
+
 ## Ліцензія
-[MIT](LICENSE). Про підпис файлів: [CODE_SIGNING.md](CODE_SIGNING.md).
+[MIT](LICENSE)

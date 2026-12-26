@@ -1,9 +1,12 @@
 # Code signing policy
 
-**Status:** releases are not signed yet. Until then, compare the SHA-256 of a download with the value on its release page.
+**Status:** releases are not signed yet. We are applying to SignPath Foundation. Until then, compare the SHA-256 of a download with the value on its release page.
 
-- Release files are built from this repository by GitHub Actions, see [build.yml](.github/workflows/build.yml).
-- Committer, reviewer and approver: [umbralab42](https://github.com/umbralab42).
+Once the application is accepted: free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
-## Privacy
-This program does not transfer any information to other networked systems.
+- Release files are built only from this repository by GitHub Actions, see [build.yml](.github/workflows/build.yml).
+- Committers and reviewers: [umbralab42](https://github.com/umbralab42)
+- Approvers: [umbralab42](https://github.com/umbralab42)
+
+## Privacy policy
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. It contains no networking code and refuses network paths.

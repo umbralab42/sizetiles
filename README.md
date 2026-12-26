@@ -52,5 +52,8 @@ Requires Visual Studio Build Tools 2022 (C++), CMake and Ninja.
 
 The script builds both versions, runs the tests and puts the exe files in the project folder.
 
+## Code signing policy
+Releases are not signed yet. Roles, build origin and privacy policy: [CODE_SIGNING.md](CODE_SIGNING.md).
+
 ## License
-[MIT](LICENSE). About signing: [CODE_SIGNING.md](CODE_SIGNING.md).
+[MIT](LICENSE)
